@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use pq-lattice-rs in research or benchmarks, please cite it as below."
+title: "pq-lattice-rs: Zero-Dependency Pure-Rust AVX2 Post-Quantum Cryptography Verification & Benchmarking Crate"
+type: software
+version: "0.1.0"
+date-released: "2026-12-06"
+license: MIT
+repository-code: "https://github.com/l4rp7/pq-lattice-rs"
+url: "https://l4rp7.github.io/"
+authors:
+  - family-names: "Bendkule"
+    given-names: "Shlok"
+    alias: "l4rp7"
+    orcid: "https://orcid.org/0009-0004-8376-4387"
+    website: "https://l4rp7.github.io/"
+keywords:
+  - post-quantum cryptography
+  - ML-DSA-65
+  - FIPS 204
+  - FN-DSA
+  - Falcon-512
+  - AVX2
+  - NTT
+  - Rust
