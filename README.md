@@ -1,5 +1,7 @@
 # pq-lattice-rs
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25083212.svg)](https://doi.org/10.5281/zenodo.25083212) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0004--8376--4387-a6ce39.svg)](https://orcid.org/0009-0004-8376-4387)
+
 **Zero-dependency, pure-Rust AVX2 Post-Quantum Cryptography verification and benchmarking crate.**
 
 Implements from scratch—with **zero entries in `[dependencies]`**—the core primitives of two standardized/finalized lattice-based digital signature schemes:
