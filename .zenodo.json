@@ -1,0 +1,20 @@
+{
+  "title": "pq-lattice-rs: Zero-Dependency Pure-Rust AVX2 Post-Quantum Cryptography Verification & Benchmarking Crate",
+  "upload_type": "software",
+  "description": "Zero-dependency, pure-Rust AVX2 Post-Quantum Cryptography (NIST FIPS 204 ML-DSA-65 & FN-DSA/Falcon-512 integer-only) verification and benchmarking crate.",
+  "creators": [
+    {
+      "name": "Bendkule, Shlok",
+      "orcid": "0009-0004-8376-4387"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "post-quantum cryptography",
+    "ML-DSA-65",
+    "FIPS 204",
+    "Falcon-512",
+    "AVX2",
+    "Rust"
+  ]
+}
