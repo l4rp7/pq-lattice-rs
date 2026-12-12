@@ -1,15 +1,17 @@
 [package]
 name = "pq-lattice-rs"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
-authors = ["Shlok Bendkule (l4rp7) <https://l4rp7.github.io/>"]
-description = "Zero-dependency, pure-Rust AVX2 Post-Quantum Cryptography (NIST FIPS 204 ML-DSA-65 & FN-DSA/Falcon-512 integer-only) verification and benchmarking crate."
+authors = ["Shlok Bendkule"]
+description = "Zero-dependency pure-Rust AVX2 post-quantum cryptography crate implementing NIST FIPS 202, FIPS 203 ML-KEM-768, FIPS 204 ML-DSA-65, and integer-only FN-DSA/Falcon-512 with official NIST ACVP KAT verification."
 license = "MIT"
 repository = "https://github.com/l4rp7/pq-lattice-rs"
 homepage = "https://l4rp7.github.io/"
-keywords = ["post-quantum", "cryptography", "ml-dsa", "falcon", "avx2"]
-categories = ["cryptography", "no-std"]
+documentation = "https://docs.rs/pq-lattice-rs"
+keywords = ["post-quantum", "cryptography", "ml-kem", "ml-dsa", "avx2"]
+categories = ["cryptography", "algorithms"]
 readme = "README.md"
+exclude = ["LAUNCH_COPY.md"]
 
 [dependencies]
 

@@ -1,7 +1,7 @@
-//! Exact NIST FIPS 202 Keccak-f[1600], SHAKE128, and SHAKE256 implementation.
+//! Exact NIST FIPS 202 Keccak-f[1600], SHA3-256, SHA3-512, SHAKE128, and SHAKE256 implementation.
 //!
 //! Zero external dependencies. Supports both streaming (`absorb` / `finalize` / `squeeze`)
-//! and one-shot XOF evaluation.
+//! and one-shot hash / XOF evaluation.
 
 const RC: [u64; 24] = [
     0x0000_0000_0000_0001,
@@ -183,6 +183,86 @@ impl<const RATE: usize> Sponge<RATE> {
     }
 }
 
+/// Streaming NIST FIPS 202 SHA3-256 hash function (rate = 136 bytes, domain sep = 0x06).
+#[derive(Clone)]
+pub struct Sha3_256 {
+    inner: Sponge<136>,
+}
+
+impl Sha3_256 {
+    pub const RATE: usize = 136;
+
+    pub fn new() -> Self {
+        Self {
+            inner: Sponge::new(),
+        }
+    }
+
+    pub fn absorb(&mut self, data: &[u8]) {
+        self.inner.absorb(data);
+    }
+
+    pub fn finalize(mut self) -> [u8; 32] {
+        self.inner.finalize(0x06);
+        let mut out = [0u8; 32];
+        self.inner.squeeze(&mut out);
+        out
+    }
+}
+
+impl Default for Sha3_256 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+/// Streaming NIST FIPS 202 SHA3-512 hash function (rate = 72 bytes, domain sep = 0x06).
+#[derive(Clone)]
+pub struct Sha3_512 {
+    inner: Sponge<72>,
+}
+
+impl Sha3_512 {
+    pub const RATE: usize = 72;
+
+    pub fn new() -> Self {
+        Self {
+            inner: Sponge::new(),
+        }
+    }
+
+    pub fn absorb(&mut self, data: &[u8]) {
+        self.inner.absorb(data);
+    }
+
+    pub fn finalize(mut self) -> [u8; 64] {
+        self.inner.finalize(0x06);
+        let mut out = [0u8; 64];
+        self.inner.squeeze(&mut out);
+        out
+    }
+}
+
+impl Default for Sha3_512 {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+/// One-shot NIST FIPS 202 SHA3-256 hash.
+pub fn sha3_256(input: &[u8]) -> [u8; 32] {
+    let mut h = Sha3_256::new();
+    h.absorb(input);
+    h.finalize()
+}
+
+/// One-shot NIST FIPS 202 SHA3-512 hash.
+pub fn sha3_512(input: &[u8]) -> [u8; 64] {
+    let mut h = Sha3_512::new();
+    h.absorb(input);
+    h.finalize()
+}
+
 /// Streaming NIST FIPS 202 SHAKE128 extendable-output function (rate = 168 bytes).
 #[derive(Clone)]
 pub struct Shake128 {
@@ -278,6 +358,27 @@ mod tests {
             let _ = write!(&mut s, "{:02x}", b);
         }
         s
+    }
+
+    #[test]
+    fn nist_sha3_kats() {
+        // Official NIST FIPS 202 / CSRC SHA3-256 & SHA3-512 test vectors
+        assert_eq!(
+            to_hex(&sha3_256(b"")),
+            "a7ffc6f8bf1ed76651c14756a061d662f580ff4de43b49fa82d80a4b80f8434a"
+        );
+        assert_eq!(
+            to_hex(&sha3_256(b"abc")),
+            "3a985da74fe225b2045c172d6bd390bd855f086e3e9d525b46bfe24511431532"
+        );
+        assert_eq!(
+            to_hex(&sha3_512(b"")),
+            "a69f73cca23a9ac5c8b567dc185a756e97c982164fe25859e0d1dcc1475c80a615b2123af1f5f94c11e3e9402c3ac558f500199d95b6d3e301758586281dcd26"
+        );
+        assert_eq!(
+            to_hex(&sha3_512(b"abc")),
+            "b751850b1a57168a5693cd924b6b096e08f621827444f70d884f5d0240d2712e10e116e9192af3c91a7ec57647e3934057340b4cf408d5a56592f8274eec53f0"
+        );
     }
 
     #[test]

@@ -1069,6 +1069,25 @@ pub fn sign_with_ctx(
     assert!(ctx.len() <= 255, "FIPS 204 context length must be <= 255");
     let sk = unpack_sk(sk_bytes);
     let mu = compute_mu(&sk.tr, msg, ctx);
+    sign_internal_mu_unpacked(&sk, &mu, rnd)
+}
+
+/// FIPS 204 ML-DSA-65 Internal Signing directly over precomputed 64-byte message representative `mu`.
+pub fn sign_internal_mu(
+    sk_bytes: &[u8; SK_BYTES],
+    mu: &[u8; CRH_BYTES],
+    rnd: &[u8; RNDBYTES],
+) -> [u8; SIG_BYTES] {
+    let sk = unpack_sk(sk_bytes);
+    sign_internal_mu_unpacked(&sk, mu, rnd)
+}
+
+fn sign_internal_mu_unpacked(
+    sk: &UnpackedSk,
+    mu: &[u8; CRH_BYTES],
+    rnd: &[u8; RNDBYTES],
+) -> [u8; SIG_BYTES] {
+    let mu = *mu;
 
     let mut rhoprime = [0u8; CRH_BYTES];
     {
@@ -1226,6 +1245,18 @@ pub fn verify_with_ctx(
     if ctx.len() > 255 {
         return false;
     }
+    let mut tr = [0u8; TR_BYTES];
+    crate::keccak::shake256(pk_bytes, &mut tr);
+    let mu = compute_mu(&tr, msg, ctx);
+    verify_internal_mu(pk_bytes, &mu, sig_bytes)
+}
+
+/// FIPS 204 ML-DSA-65 Internal Verification directly over precomputed 64-byte representative `mu`.
+pub fn verify_internal_mu(
+    pk_bytes: &[u8; PK_BYTES],
+    mu: &[u8; CRH_BYTES],
+    sig_bytes: &[u8; SIG_BYTES],
+) -> bool {
     let (c_tilde, mut z, h) = match unpack_sig(sig_bytes) {
         Some(v) => v,
         None => return false,
@@ -1238,9 +1269,7 @@ pub fn verify_with_ctx(
     }
 
     let (rho, mut t1) = unpack_pk(pk_bytes);
-    let mut tr = [0u8; TR_BYTES];
-    crate::keccak::shake256(pk_bytes, &mut tr);
-    let mu = compute_mu(&tr, msg, ctx);
+    let mu = *mu;
 
     let mut cp = poly_challenge(&c_tilde);
     ntt(&mut cp);
