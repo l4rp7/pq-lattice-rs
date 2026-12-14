@@ -3,8 +3,16 @@ message: "If you use pq-lattice-rs in research or benchmarks, please cite it as 
 title: "pq-lattice-rs: Zero-Dependency Pure-Rust AVX2 Post-Quantum Cryptography Verification & Benchmarking Crate"
 type: software
 version: "0.2.0"
-date-released: "2026-12-12"
+date-released: "2026-12-13"
 license: MIT
+doi: "10.6084/m9.figshare.35306332"
+identifiers:
+  - type: doi
+    value: "10.6084/m9.figshare.35306332"
+    description: "Figshare Preprint v0.2.0"
+  - type: doi
+    value: "10.5281/zenodo.25083212"
+    description: "Zenodo Archive v0.2.0"
 repository-code: "https://github.com/l4rp7/pq-lattice-rs"
 url: "https://l4rp7.github.io/"
 authors:

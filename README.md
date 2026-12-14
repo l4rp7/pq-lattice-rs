@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25083212.svg)](https://doi.org/10.5281/zenodo.25083212) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![ORCID](https://img.shields.io/badge/ORCID-0009--0004--8376--4387-a6ce39.svg)](https://orcid.org/0009-0004-8376-4387)
 
+> **Author:** [Shlok Bendkule](https://l4rp7.github.io/) · [ORCID `0009-0004-8376-4387`](https://orcid.org/0009-0004-8376-4387) · [Figshare Preprint DOI](https://doi.org/10.6084/m9.figshare.35306332)
+
 **Zero-dependency, pure-Rust AVX2 Post-Quantum Cryptography verification and benchmarking crate (`v0.2.0`).**
 
 Implements from scratch—with **zero entries in `[dependencies]`**—four NIST-standardized / finalized cryptographic primitives and verifies **195 official NIST ACVP-Server Known-Answer Test (KAT) vectors** offline:
